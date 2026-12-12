@@ -1,5 +1,7 @@
-from django.urls import include, path
+from django.urls import path
+
+from django_cloudevents.views import CloudEventWebhookView
 
 urlpatterns = [
-    path("", include("django_cloudevents.urls", namespace="django_cloudevents")),
+    path("", CloudEventWebhookView.as_view(), name="webhook"),
 ]

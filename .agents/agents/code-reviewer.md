@@ -53,8 +53,8 @@ Packaging and optional dependencies:
   `src/django_cloudevents/contrib/` and is never imported from the rest of the package.
 - A new optional dependency is declared in an extra in `pyproject.toml`, and the extra is
   added to the `features` of the hatch environments that need it.
-- Version-dependent imports (`override`, `deprecated`, `NotRequired`, `Unpack`,
-  `Signal`) come from `django_cloudevents._compat`, and the `typing-extensions` marker in
+- Version-dependent imports (`override`, `deprecated`, `NotRequired`, `TypedDict`,
+  `Unpack`, `Signal`) come from `django_cloudevents._compat`, and the `typing-extensions` marker in
   `pyproject.toml` covers every Python version that needs it.
 - `WEBHOOK_*` settings are read only through `django_cloudevents._conf.settings`, with a
   documented default.

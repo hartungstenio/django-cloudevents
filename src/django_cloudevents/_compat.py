@@ -15,6 +15,11 @@ if sys.version_info < (3, 13):
 else:
     from warnings import deprecated
 
+if sys.version_info < (3, 15):
+    from typing_extensions import TypedDict
+else:
+    from typing import TypedDict
+
 if django.VERSION >= (5, 0):
     Signal = _DjangoSignal
 else:
@@ -28,6 +33,7 @@ else:
 __all__ = [
     "NotRequired",
     "Signal",
+    "TypedDict",
     "Unpack",
     "deprecated",
     "override",

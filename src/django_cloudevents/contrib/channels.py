@@ -6,7 +6,7 @@ encoding/decoding CloudEvents in JSON format.
 """
 
 from collections.abc import Iterable, Sequence
-from typing import ClassVar, Protocol, TypedDict
+from typing import ClassVar, Protocol
 
 from asgiref.typing import WebSocketConnectEvent
 from channels.generic.websocket import AsyncWebsocketConsumer, WebsocketConsumer
@@ -14,10 +14,10 @@ from cloudevents.core.base import BaseCloudEvent
 from cloudevents.core.formats.base import Format
 from cloudevents.core.formats.json import JSONFormat
 
-from django_cloudevents._compat import NotRequired, Unpack, override
+from django_cloudevents._compat import NotRequired, TypedDict, Unpack, override
 
 
-class ChannelEncoding(TypedDict):
+class ChannelEncoding(TypedDict, closed=True):
     """TypedDict representing the encoding format for channel data.
 
     Attributes:

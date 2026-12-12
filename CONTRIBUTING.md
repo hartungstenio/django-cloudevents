@@ -57,8 +57,8 @@ Every behavior change needs tests:
   overridden methods.
 - Follow the Ruff configuration, including the 120-character line limit and pep257
   docstrings.
-- Import version-dependent names (`override`, `deprecated`, `NotRequired`, `Unpack`,
-  `Signal`) from `django_cloudevents._compat`, and keep the `typing-extensions` marker in
+- Import version-dependent names (`override`, `deprecated`, `NotRequired`, `TypedDict`,
+  `Unpack`, `Signal`) from `django_cloudevents._compat`, and keep the `typing-extensions` marker in
   `pyproject.toml` covering every Python version that needs it.
 - Read `WEBHOOK_*` settings only through `django_cloudevents._conf.settings`.
 - Keep synchronous and asynchronous variants of a paired API behaviorally equivalent.

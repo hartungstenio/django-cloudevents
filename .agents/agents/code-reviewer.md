@@ -86,8 +86,9 @@ Documentation and repository rules:
 - Changes that require users to change their code or settings, now or once a
   deprecation is removed, are described under `Unreleased` in
   `src/django_cloudevents/.agents/skills/django-cloudevents-upgrade/SKILL.md`.
-- New workflows declare minimal `permissions` and use `persist-credentials: false` on
-  `actions/checkout`.
+- Workflow or `action.yml` changes come with an updated `.github/workflows/actions.lock`
+  in the same change. New workflows declare minimal `permissions` and use
+  `persist-credentials: false` on `actions/checkout`.
 - Commit messages start with the emoji for their type, as listed in `AGENTS.md`.
 
 ## Verify before reporting

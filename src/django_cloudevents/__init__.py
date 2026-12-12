@@ -1,14 +1,16 @@
-"""Django integration for CloudEvents webhooks.
+"""Django integration for CloudEvents.
 
-This package provides Django integration for receiving and processing
-CloudEvents from various webhook sources (e.g., GitHub, GitLab, etc.).
+This package integrates the CloudEvents Python SDK (``cloudevents.core``)
+with Django.
 
 The main features include:
 
-- Webhook views for receiving CloudEvent requests
-- Event processor infrastructure for handling different event types
-- Django signals for reacting to incoming events
-- Support for both synchronous and asynchronous processors
+- :class:`~django_cloudevents.views.CloudEventWebhookView`, a base view that
+  handles the CloudEvents HTTP webhook validation handshake (``OPTIONS``)
+  according to the ``WEBHOOK_*`` settings
+- WebSocket consumers for Django Channels in
+  :mod:`django_cloudevents.contrib.channels`, installed with the
+  ``websockets`` extra
 
 Quick start::
 

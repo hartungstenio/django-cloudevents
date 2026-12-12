@@ -4,10 +4,9 @@ This module defines the Django app configuration for the django-cloudevents
 library. It registers the app with Django's app registry and provides the
 namespace for the package.
 
-The app provides:
-- CloudEvent webhook handling views
-- Event processor infrastructure
-- Django signals for CloudEvent lifecycle events
+The app has no models, signals or startup logic: the library itself
+lives in :mod:`django_cloudevents.views` (the webhook view) and
+:mod:`django_cloudevents.contrib.channels` (the WebSocket consumers).
 
 For more information about configuring Django apps, see:
 https://docs.djangoproject.com/en/stable/ref/applications/

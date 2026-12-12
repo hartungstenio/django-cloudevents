@@ -111,8 +111,6 @@ from django_cloudevents.contrib.channels import AsyncCloudEventConsumer, JSONSub
 
 
 class EventsConsumer(AsyncCloudEventConsumer):
-    groups = []
-
     async def receive_cloudevent(self, cloudevent: BaseCloudEvent) -> None:
         await self.send_cloudevent(cloudevent)
 
@@ -137,9 +135,6 @@ websocket_urlpatterns = [
 
 ## Pitfalls
 
-- Set `groups` on consumer subclasses (`groups = []` if you use none). The
-  consumers do not call the Channels `__init__` that defaults it, so without it
-  the connection fails with `TypeError: 'NoneType' object is not iterable`.
 - If you override the consumer's `__init__`, call
   `super().__init__(subprotocols)`, or the connection fails with an
   `AttributeError`.

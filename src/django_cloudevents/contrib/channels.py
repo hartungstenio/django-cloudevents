@@ -148,6 +148,7 @@ class CloudEventConsumer(WebsocketConsumer):
             subprotocols: Sequence of Subprotocol instances to support.
                 Defaults to an empty list.
         """
+        super().__init__()
         if subprotocols is None:
             subprotocols = []
         self.subprotocols = subprotocols
@@ -233,6 +234,7 @@ class AsyncCloudEventConsumer(AsyncWebsocketConsumer):
             subprotocols: Sequence of Subprotocol instances to support.
                 Defaults to an empty list.
         """
+        super().__init__()
         if subprotocols is None:
             subprotocols = []
         self.subprotocols = subprotocols

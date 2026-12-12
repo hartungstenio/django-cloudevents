@@ -40,6 +40,14 @@ class TestCloudEventConsumer:
         consumer = CloudEventConsumer()
         assert consumer.subprotocols == []
         assert consumer.protocol is None
+        assert consumer.groups == []
+
+    def test_init_keeps_class_groups(self) -> None:
+        class GroupConsumer(CloudEventConsumer):
+            groups = ["events"]  # noqa: RUF012 - the class attribute Channels documents
+
+        consumer = GroupConsumer()
+        assert consumer.groups == ["events"]
 
     def test_init_with_subprotocols(self) -> None:
         protocols = [JSONSubprotocol()]
@@ -79,7 +87,6 @@ class TestCloudEventConsumer:
             "subprotocols": ["unknown"],
             "extensions": None,
         }
-        consumer.groups = []
         with mock.patch.object(consumer, "close") as mock_close:
             consumer.websocket_connect(mock.MagicMock())
             mock_close.assert_called_once()
@@ -104,7 +111,6 @@ class TestCloudEventConsumer:
             "subprotocols": ["cloudevents.json"],
             "extensions": None,
         }
-        consumer.groups = []
         with (
             mock.patch.object(consumer, "connect", side_effect=AcceptConnection()) as mock_connect,
             mock.patch.object(consumer, "accept") as mock_accept,
@@ -133,7 +139,6 @@ class TestCloudEventConsumer:
             "subprotocols": ["cloudevents.json"],
             "extensions": None,
         }
-        consumer.groups = []
         with (
             mock.patch.object(consumer, "connect", side_effect=DenyConnection()) as mock_connect,
             mock.patch.object(consumer, "close") as mock_close,
@@ -173,6 +178,14 @@ class TestAsyncCloudEventConsumer:
         consumer = AsyncCloudEventConsumer()
         assert consumer.subprotocols == []
         assert consumer.protocol is None
+        assert consumer.groups == []
+
+    def test_init_keeps_class_groups(self) -> None:
+        class GroupConsumer(AsyncCloudEventConsumer):
+            groups = ["events"]  # noqa: RUF012 - the class attribute Channels documents
+
+        consumer = GroupConsumer()
+        assert consumer.groups == ["events"]
 
     def test_init_with_subprotocols(self) -> None:
         protocols = [JSONSubprotocol()]
@@ -215,7 +228,6 @@ class TestAsyncCloudEventConsumer:
             "subprotocols": ["unknown"],
             "extensions": None,
         }
-        consumer.groups = []
         with mock.patch.object(consumer, "close") as mock_close:
             await consumer.websocket_connect(mock.MagicMock())
             mock_close.assert_called_once()
@@ -241,7 +253,6 @@ class TestAsyncCloudEventConsumer:
             "subprotocols": ["cloudevents.json"],
             "extensions": None,
         }
-        consumer.groups = []
         with (
             mock.patch.object(consumer, "connect", side_effect=AcceptConnection()) as mock_connect,
             mock.patch.object(consumer, "accept") as mock_accept,
@@ -271,7 +282,6 @@ class TestAsyncCloudEventConsumer:
             "subprotocols": ["cloudevents.json"],
             "extensions": None,
         }
-        consumer.groups = []
         with (
             mock.patch.object(consumer, "connect", side_effect=DenyConnection()) as mock_connect,
             mock.patch.object(consumer, "close") as mock_close,
